@@ -2,10 +2,13 @@
 
 use Glpi\Exception\HttpException;
 
-include('../../../inc/includes.php');
+if (!defined('GLPI_ROOT')) { http_response_code(404); exit; }
 
 Session::checkLoginUser();
-Session::checkCSRFToken();
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    http_response_code(405);
+    exit;
+}
 
 $action = (string) ($_POST['action'] ?? '');
 
@@ -53,7 +56,7 @@ try {
                 'date_mod' => date('Y-m-d H:i:s'),
             ], ['id' => (int) $profile['id']]);
             Session::addMessageAfterRedirect($activate ? 'Otomasyon etkinleştirildi.' : 'Otomasyon duraklatıldı.', true, INFO);
-            Html::redirect(Plugin::getWebDir('fusinvopsautomation') . '/front/index.php');
+            Html::redirect((($GLOBALS['CFG_GLPI']['root_doc'] ?? '') . '/plugins/fusinvopsautomation') . '/front/index.php');
             break;
 
         default:
@@ -67,5 +70,5 @@ try {
             Html::redirect($item::getFormURLWithID((int) $_POST['items_id']));
         }
     }
-    Html::redirect(Plugin::getWebDir('fusinvopsautomation') . '/front/index.php');
+    Html::redirect((($GLOBALS['CFG_GLPI']['root_doc'] ?? '') . '/plugins/fusinvopsautomation') . '/front/index.php');
 }

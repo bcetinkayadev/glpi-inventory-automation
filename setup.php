@@ -8,7 +8,7 @@ if (!defined('GLPI_ROOT')) {
     die('Direct access not allowed');
 }
 
-define('PLUGIN_FUSINVOPSAUTOMATION_VERSION', '0.1.0');
+define('PLUGIN_FUSINVOPSAUTOMATION_VERSION', '0.1.1');
 
 define('PLUGIN_FUSINVOPSAUTOMATION_DIR', __DIR__);
 
@@ -31,12 +31,12 @@ function plugin_version_fusinvopsautomation(): array
 
 function plugin_fusinvopsautomation_check_prerequisites(): bool
 {
-    return true;
+    return (new Plugin())->isActivated('glpiinventory');
 }
 
 function plugin_fusinvopsautomation_check_config($verbose = false): bool
 {
-    if (!Plugin::isActivated('glpiinventory')) {
+    if (!(new Plugin())->isActivated('glpiinventory')) {
         if ($verbose) {
             echo 'GLPI Inventory eklentisi etkin olmalıdır.';
         }
@@ -56,10 +56,12 @@ function plugin_init_fusinvopsautomation(): void
     require_once __DIR__ . '/inc/assettab.class.php';
     require_once __DIR__ . '/inc/menu.class.php';
     require_once __DIR__ . '/inc/staticmisc.class.php';
-    require_once __DIR__ . '/inc/opsnetworkinventory.class.php';
+    if (class_exists('PluginGlpiinventoryNetworkinventory')) {
+        require_once __DIR__ . '/inc/opsnetworkinventory.class.php';
+    }
     require_once __DIR__ . '/inc/scheduler.class.php';
 
-    $PLUGIN_HOOKS[Hooks::MENU_TOADD]['fusinvopsautomation'] = [
+    $PLUGIN_HOOKS[\Glpi\Plugin\Hooks::MENU_TOADD]['fusinvopsautomation'] = [
         'plugins' => PluginFusinvopsautomationMenu::class,
     ];
 

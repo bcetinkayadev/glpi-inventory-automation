@@ -1,6 +1,6 @@
 <?php
 
-include('../../../inc/includes.php');
+if (!defined('GLPI_ROOT')) { http_response_code(404); exit; }
 
 Session::checkLoginUser();
 Session::checkRight('config', READ);
@@ -89,15 +89,13 @@ if ($profiles === []) {
         echo '<td>' . (!empty($profile['is_active']) ? '<span class="badge bg-success">Aktif</span>' : '<span class="badge bg-secondary">Kapalı</span>') . '</td>';
         echo '<td><div class="d-flex gap-1 flex-wrap">';
         if ($profile['scan_mode'] === 'snmp' && (int) $profile['agents_id'] > 0) {
-            echo '<form method="post" action="' . htmlescape(Plugin::getWebDir('fusinvopsautomation') . '/front/profile.form.php') . '" class="d-inline">';
-            echo '<input type="hidden" name="_glpi_csrf_token" value="' . htmlescape(Session::getNewCSRFToken()) . '">';
+            echo '<form method="post" action="' . htmlescape((($GLOBALS['CFG_GLPI']['root_doc'] ?? '') . '/plugins/fusinvopsautomation') . '/front/profile.form.php') . '" class="d-inline">';
             echo Html::hidden('action', ['value' => 'run_now']);
             echo Html::hidden('profile_id', ['value' => (int) $profile['id']]);
             echo Html::submit('Şimdi tara', ['name' => 'run_now', 'class' => 'btn btn-sm btn-success']);
             echo '</form>';
         }
-        echo '<form method="post" action="' . htmlescape(Plugin::getWebDir('fusinvopsautomation') . '/front/profile.form.php') . '" class="d-inline">';
-        echo '<input type="hidden" name="_glpi_csrf_token" value="' . htmlescape(Session::getNewCSRFToken()) . '">';
+        echo '<form method="post" action="' . htmlescape((($GLOBALS['CFG_GLPI']['root_doc'] ?? '') . '/plugins/fusinvopsautomation') . '/front/profile.form.php') . '" class="d-inline">';
         echo Html::hidden('action', ['value' => 'toggle']);
         echo Html::hidden('profile_id', ['value' => (int) $profile['id']]);
         echo Html::submit(!empty($profile['is_active']) ? 'Duraklat' : 'Etkinleştir', ['name' => 'toggle', 'class' => 'btn btn-sm btn-outline-secondary']);

@@ -57,7 +57,7 @@ class PluginFusinvopsautomationScheduler extends CommonDBTM
     {
         global $DB;
 
-        if (!Plugin::isActivated('glpiinventory')) {
+        if (!(new Plugin())->isActivated('glpiinventory')) {
             throw new RuntimeException('GLPI Inventory etkin değil.');
         }
         if (($profile['scan_mode'] ?? '') !== 'snmp') {

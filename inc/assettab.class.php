@@ -6,7 +6,7 @@ if (!defined('GLPI_ROOT')) {
 
 class PluginFusinvopsautomationAssetTab extends CommonGLPI
 {
-    public static function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
+    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         $id = (int) ($item->fields['id'] ?? 0);
         if ($id <= 0 || !self::isEligibleItem($item)) {
@@ -54,7 +54,7 @@ class PluginFusinvopsautomationAssetTab extends CommonGLPI
         $credentials = PluginFusinvopsautomationStaticmisc::getCredentialOptions();
         $status = $profile ? PluginFusinvopsautomationProfile::getStatusLabel($profile) : ['Henüz yapılandırılmadı', 'secondary'];
         $current_mode = $profile['scan_mode'] ?? $default_mode;
-        $action_url = Plugin::getWebDir('fusinvopsautomation') . '/front/profile.form.php';
+        $action_url = (($GLOBALS['CFG_GLPI']['root_doc'] ?? '') . '/plugins/fusinvopsautomation') . '/front/profile.form.php';
         $can_update = $item->can($items_id, UPDATE);
 
         echo "<div class='container-fluid'>";
@@ -72,7 +72,6 @@ class PluginFusinvopsautomationAssetTab extends CommonGLPI
         }
 
         echo '<form method="post" action="' . htmlescape($action_url) . '" id="ops_automation_profile_form">';
-        echo '<input type="hidden" name="_glpi_csrf_token" value="' . htmlescape(Session::getNewCSRFToken()) . '">';
         echo Html::hidden('action', ['value' => 'save']);
         echo Html::hidden('itemtype', ['value' => $itemtype]);
         echo Html::hidden('items_id', ['value' => $items_id]);
@@ -176,12 +175,11 @@ class PluginFusinvopsautomationAssetTab extends CommonGLPI
         if ($can_update) {
             echo Html::submit('Profili kaydet', ['name' => 'save', 'class' => 'btn btn-primary']);
         }
-        echo "<a class='btn btn-outline-secondary' href='" . htmlescape(Plugin::getWebDir('fusinvopsautomation') . '/front/index.php') . "'>Merkezi panele git</a>";
+        echo "<a class='btn btn-outline-secondary' href='" . htmlescape((($GLOBALS['CFG_GLPI']['root_doc'] ?? '') . '/plugins/fusinvopsautomation') . '/front/index.php') . "'>Merkezi panele git</a>";
         echo '</form>';
 
         if ($profile && $can_update && $current_mode === 'snmp' && !empty($profile['agents_id'])) {
             echo '<form method="post" action="' . htmlescape($action_url) . '" id="ops_automation_run_form">';
-            echo '<input type="hidden" name="_glpi_csrf_token" value="' . htmlescape(Session::getNewCSRFToken()) . '">';
             echo Html::hidden('action', ['value' => 'run_now']);
             echo Html::hidden('profile_id', ['value' => (int) $profile['id']]);
             echo Html::submit('Şimdi tara', ['name' => 'run_now', 'class' => 'btn btn-success']);

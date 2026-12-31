@@ -17,7 +17,7 @@ class PluginFusinvopsautomationMenu extends CommonGLPI
             return false;
         }
 
-        $base = Plugin::getWebDir('fusinvopsautomation');
+        $base = (($GLOBALS['CFG_GLPI']['root_doc'] ?? '') . '/plugins/fusinvopsautomation');
         return [
             'title' => self::getMenuName(),
             'page'  => $base . '/front/index.php',

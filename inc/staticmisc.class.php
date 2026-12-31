@@ -12,7 +12,7 @@ class PluginFusinvopsautomationStaticmisc
 {
     public static function task_methods(): array
     {
-        if (!Plugin::isActivated('glpiinventory') || !class_exists('PluginGlpiinventoryNetworkinventory')) {
+        if (!(new Plugin())->isActivated('glpiinventory') || !class_exists('PluginGlpiinventoryNetworkinventory')) {
             return [];
         }
 
