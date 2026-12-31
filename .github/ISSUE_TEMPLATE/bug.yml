@@ -1,0 +1,24 @@
+name: Bug report
+description: Describe a reproducible problem using synthetic data.
+body:
+  - type: markdown
+    attributes:
+      value: For sensitive reports, follow SECURITY.md. Keep logs and inventory exports private.
+  - type: input
+    id: environment
+    attributes:
+      label: Plugin, GLPI, PHP and database versions
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps on a clean installation
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+    validations:
+      required: true
