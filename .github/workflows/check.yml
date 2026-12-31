@@ -1,0 +1,25 @@
+name: Check plugin
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check PHP and run focused tests
+        run: |
+          git ls-files -z '*.php' | xargs -0 -n 1 php -l
+          php tests/run.php
+      - name: Validate package layout and checksum
+        run: |
+          python3 scripts/build.py
+          cd dist
+          sha256sum -c *.sha256
