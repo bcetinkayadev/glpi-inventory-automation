@@ -10,6 +10,14 @@ Schedule per-asset inventory profiles and submit due SNMP jobs to GLPI Inventory
 | --- | --- | --- |
 | `0.1.1` · Preview | `fusinvopsautomation` | GLPI 12.0.2 · PHP 8.4 · MariaDB 11.8 |
 
+## In GLPI
+
+![Inventory profiles and schedules](docs/images/profiles.png)
+
+Compare the method, assigned agent and next run for each example profile. Task states are simulated. The optional Disk Display plugin adds the drive column.
+
+*GLPI 12.0.2 · Turkish interface · Demo data*
+
 ## First run
 
 Open the automation tab on one authorized network asset. Select a GLPI credential, a capable agent and an interval. Run one job and verify the Inventory task history. Activate `dispatchDue` for scheduled jobs only after the manual test. Computer records continue to report through their normal Agent cycle.

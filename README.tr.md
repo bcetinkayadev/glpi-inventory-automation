@@ -10,6 +10,14 @@ Varlık bazında envanter profilleri tanımlar ve zamanı gelen SNMP işlerini G
 | --- | --- | --- |
 | `0.1.1` · Ön sürüm | `fusinvopsautomation` | GLPI 12.0.2 · PHP 8.4 · MariaDB 11.8 |
 
+## GLPI ekranı
+
+![Envanter profilleri ve çalışma zamanları](docs/images/profiles.png)
+
+Tarama yöntemini, atanmış Agent’ı ve sonraki çalışma zamanını aynı tabloda kontrol et. Durumlar örnek verilerdir. Sağdaki disk çubukları isteğe bağlı Disk Display eklentisine aittir.
+
+*GLPI 12.0.2 · Türkçe arayüz · Örnek veriler*
+
 ## İlk kullanım
 
 Bir deneme ağ cihazının otomasyon sekmesinde kayıtlı kimlik bilgisi, Agent ve aralık seç. Tek bir iş çalıştırıp Inventory görev geçmişini kontrol et. Ardından zamanlama için `dispatchDue` eylemini etkinleştir. Bilgisayarlar kendi Agent döngüsünde envanter iletir.
